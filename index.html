@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>INSERT YOUR TITLE HERE</title>
     <style>
-/* Reset default browser spacing */
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -13,47 +13,74 @@
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    line-height: 1.6;
-    color: #333333;
-    background-color: #f4f4f9;
+    font-family: "Times New Roman", Times, serif;
+    line-height: 1.45;
+    color: #000000;
+    background-color: #000066;
+    background-image:
+        radial-gradient(circle, rgba(255,255,255,0.22) 1px, transparent 1.5px),
+        linear-gradient(135deg, #000044 0%, #16005c 50%, #000044 100%);
+    background-size: 22px 22px, 100% 100%;
+    background-attachment: fixed;
 }
 
-/* Header Styling */
 .site-header {
-    background-color: #2c3e50;
-    color: #ffffff;
+    background-color: #000080;
+    background-image: linear-gradient(180deg, #000099 0%, #000066 100%);
+    color: #ffff00;
     text-align: center;
-    padding: 2.5rem 1rem;
+    padding: 1.5rem 1rem;
+    margin: 18px auto 0;
+    width: min(900px, calc(100% - 28px));
+    border: 4px ridge #c0c0c0;
+    outline: 2px solid #ffffff;
+    box-shadow: 5px 5px 0 #000000;
 }
 
 .site-header h1 {
-    font-size: 2.2rem;
+    font-family: Impact, "Arial Black", sans-serif;
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    letter-spacing: 0.08em;
     margin-bottom: 0.5rem;
+    color: #ffff00;
+    text-shadow: 3px 3px #ff00ff;
 }
 
-/* Main Content Container */
+.site-header p {
+    color: #ffffff;
+    margin-bottom: 0.25rem;
+    font-size: 1.05rem;
+}
 .container {
-    max-width: 800px;
-    margin: 2rem auto;
-    padding: 0 1.5rem;
+    max-width: 900px;
+    margin: 1.5rem auto;
+    padding: 0 14px;
 }
 
 section {
-    background: #ffffff;
-    padding: 2rem;
+    background: #c0c0c0;
+    padding: 1.5rem;
     margin-bottom: 1.5rem;
-    border-radius: 8px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    border: 4px ridge #eeeeee;
+    box-shadow: 5px 5px 0 #000000;
 }
 
-/* Headings and Paragraphs */
+.content-block {
+    background-color: #d4d0c8;
+}
+
+.image-block {
+    background-color: #d4d0c8;
+}
+
 h2 {
-    color: #2c3e50;
+    color: #000080;
     margin-bottom: 1rem;
-    font-size: 1.5rem;
+    font-size: 1.65rem;
+    font-family: "Arial Black", Arial, sans-serif;
+    border-bottom: 2px dashed #ff00ff;
+    padding-bottom: 0.35rem;
 }
-
 p {
     margin-bottom: 1rem;
 }
@@ -62,35 +89,59 @@ p:last-child {
     margin-bottom: 0;
 }
 
-/* Responsive Image Styling */
 img {
     max-width: 100%;
     height: auto;
     display: block;
-    border-radius: 6px;
+    border: 4px ridge #ffffff;
     margin-bottom: 0.75rem;
 }
 
 .caption {
     font-size: 0.9rem;
-    color: #666666;
+    color: #333333;
     font-style: italic;
 }
 
-/* Footer Styling */
 .site-footer {
     text-align: center;
     padding: 1.5rem;
-    color: #666666;
+    color: #ffffff;
     font-size: 0.9rem;
+    max-width: 900px;
+    margin: 0 auto 18px;
+    background: #000080;
+    border: 3px ridge #c0c0c0;
 }
-	</style>
+a {
+    color: #0000ee;
+    font-weight: bold;
+}
+a:visited {
+    color: #800080;
+}
+::selection {
+    color: #000000;
+    background: #ffff00;
+}
+
+@media (max-width: 600px) {
+    .site-header {
+        padding: 1.25rem 0.75rem;
+    }
+
+    section {
+        padding: 1rem;
+    }
+}
+    </style>
 </head>
 <body>
 
     <header class="site-header">
         <h1>REGULAR DEGRADER</h1>
         <p> A VST3 plugin by Greatly Sorry.</p>
+        <p> *Autumn Pham & Cristian Spangaro*</p>
     </header>
 
     <main class="container">
@@ -116,7 +167,7 @@ img {
     </main>
 
     <footer class="site-footer">
-        <p>&copy; 2026 My Website. All rights reserved.</p>
+        <p>&copy; 2026 Greatly Sorry. All rights reserved.</p>
     </footer>
 </body>
 </html>
