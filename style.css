@@ -118,6 +118,12 @@ a:hover {
     color: #00aaff;
 }
 
+.secret-link {
+    color: #000000;
+    font-weight: normal;
+    text-decoration: none;
+}
+
 ::selection {
     color: #ff0000;
     background: #ffff00;
