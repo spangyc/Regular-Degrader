@@ -25,8 +25,8 @@
             <img src="img/breadboard_wiring.jpg" alt="Hero image of the VST (TEMP)">
             <p>
                 More seriously, Reggie D is a VST plugin that mimics real life physical and digital sound degradation
-                using Max/MSP’s RNBO and Gen~ programming extensions for sound/music production and sound design. It
-                analyzes incoming sound and uses its data in real-time to modulate 5 different FX modules:
+                using Max/MSP’s RNBO and Gen~ programming extensions. It analyzes incoming sound and uses its data in 
+                real-time to modulate 5 different FX modules:
             <ul>
                 <li>“Waterlog”, a distorter that mimics the sound of speakers being dunked in water</li>
                 <li>“Bitcrush”, an old-school lo-fi effect that lowers the resolution of a signal</li>
@@ -34,6 +34,9 @@
                 <li>“MP3-ify”, a spectral gate mimicking mp3 compression</li>
                 <li>“Crash”, a simultaneous buffer stutter and glitch effect simulating CPU overloads</li>
             </ul>
+            As Reggie D is a VST effect plugin, he can be implemented into any DAW (Digital Audio Workstation) that supports VSTs such as FL Studio, Ableton, Audacity, and Reaper. He is designed to be used in sound and music production environments either as a standalone or conjoined with other effects.
+            </p>
+            <p>
             Big inspirations include <a href="https://parannoul.bandcamp.com/album/to-see-the-next-part-of-the-dream">To
                 See The Next Part of The Dream</a> by Parannoul,
             a shoegaze indie rock album which made extensive use of VST instruments, and
@@ -44,12 +47,13 @@
         </section>
 
         <section class="content-block">
-            <h2>See him in action (or don't...)</h2>
-            <p>insert video here</p>
+            <h2>See him in action!!! or don't...</h2>
+            <p>insert youtube video here</p>
         </section>
 
         <section class="content-block">
             <h2>System Design & Implementation</h2>
+            <p class="caption">aka everything under the hood.</p>
             <p>You could’ve made this. I’m serious. At its core, Reggie D is just a combination of mixers, effects, and
                 modulators.
                 <img src="img/example_block_1.png"
@@ -65,9 +69,22 @@
                 style="max-height: 600px;">
             <p class="caption">Everything leftover are just parameter initializations. There's also another mixer-grid
                 thing below that's cut off, its the same thing. You need a copy to account for stereo processing (left &
-                right channels).</p>
-            xyz
+                right channels). I'll explain the mixer-grid later.</p>
+            Not so scary when we break it down, yeah? If you're wondering why this patch seems a little disconnected, Max/MSP has these 'send' & 'receive' objects which basically act as teleporters for your wires, helps a lot with organization.</p>
+            <p>Splitting everything into distinct modules has numerous advantages. Work can be done simultaneously without interference, useful for group work. As everything is segmented, debugging is also less tedious as modules can be temporarily disconnected to work in isolation.
             </p>
+            <p>Speaking of which, each module will now be elaborated on individually. I'll start by explaining the modulatior block. Just kidding, I'll start by showing the modulator block.
+            <img src="img/example_block_3.png"
+                alt="On the left, a diagram of the Max Gen~ patch for Reggie D. On the right, a block diagram formatted similarily to the Gen~ patch."
+                style="max-height: 600px;">
+            Nerd banter incoming. This module is called the AEM, or the Audio-Extracted Modulaton module. Its purpose is to read incoming audio and turn it into a modulation signal that can automate any effect parameter. To start, the input audio signal is converted into a mid-side mid signal, which is just the sum of the two left and right channels. This guarantees a stable signal no matter the incoming input; a wide stereo orchestral score, a poorly-mixed bass-heavy hyperpop song, or some instagram reel audio with the sound only being recorded in the left ear.
+            </p>
+            <p>It then splits the audio into three different sections: the low frequencies, the middle frequencies, and the high frequencies. We get more mod options if we do this, and more options means more variations means more interest. At this point the mod signals are still a little too unstable with all the peaks and valleys in the waveforms, so a custom latch function is attached to tame them.
+            <img src="img/example_patch_1.png"alt="A screenshot of the Max patch's custom latch function."style="max-height: 400px;">
+            <p class="caption">The expanded version of the 'gen latchCtrl' block. "mod_amt" should actually be "mod_spd" btw. Whoops.</p>
+            A constant cycle rate is set by the user to determine how often the AEM should read the signal. The signal read is latched shut and sent until the next cycle, where it reads again. A randomized +/- range can also be set to randomize the read cycle rate.
+            </p>
+            <p>An additional smoothing option is provided if sudden jumps between signals isn't your thing. We're using a one-pole filter to round it off. Finally, clip everything to a min-max of 0-1, boost the middle and high mod signals to balance out the naturally powerful lows, add parameters for the user to control bandsplit frequencies, modulation speeds, and signal boosts, and ta-da! You got an AEM module!</p>
         </section>
     </main>
 

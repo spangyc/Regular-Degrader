@@ -119,7 +119,7 @@ a:hover {
 }
 
 ::selection {
-    color: #000000;
+    color: #ff0000;
     background: #ffff00;
 }
 
