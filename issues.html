@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reggie D's Issues</title>
+    <link rel="stylesheet" href="style.css" type="text/css" media="all">
+</head>
+
+<header class="site-header">
+    <h1>REGULAR DEGRADAR</h1>
+    <p>We're Greatly Sorry, and we made this.<br>*Autumn Pham & Cristian Spangaro*<br>For DATT4074, Digital Media, York
+        University, Fall 2026</p>
+</header>
+
+<body>
+    <main class="container">
+        <section class="content-block">
+            <h2>Max/MSP/Gen broke our legs MULTIPLE times</h2>
+            <p class="caption">aka a documentation of all of our challenges, issues, dead-ends, and head-denters.</p>
+            <p>Maxxing is hard. We lost sleep working on this project. This section serves as a grand list of fixes, failures, and reiterations for you all to learn from. May all your future endeavors run fast like the wind.</p>
+
+            <h3>The biggest takeaway you should take from all this</h3>
+            <p>Get RNBO working. <a href="https://youtu.be/Zd0j0xnhWFw" class="secret-link">Do it.</a> Do it right now. Assuming DATT4074 is running and assuming you're making a VST, get it working and whatever you're doing in that gen~ object, move it into RNBO as fast as possible. Also assuming you removed everything in "C:\Users\(your pc name here)\AppData\Roaming\Cycling '74\Max 9\Authorization" on Windows (sorry Mac users) and replaced it with a license key emailed to you by the department in addition to the department not hitting its maximum amount of devices able to use said license key, start working in RNBO as soon as possible. Do it now.</p>
+            <p>This message has been sent to you with the blood, sweat, and tears of us and our friends getting our RNBO licenses working so late into the game. Oh my goodness it took so long but thank goodness Cristian managed to fix it. #projectsaviour</p>
+            <p class="caption">There was <a href="https://machinepirate.github.io/DEAN/">another project our friends did</a> that used RNBO so technically he saved TWO projects.</p>
+
+            <h3>Autumn did a fast Fourier transform on her brain and turned it into mush</h3>
+            <p>We spent the first week planning and gathering resources. Fun fact: that spectral gate effect that mimics MP3 compression was originally gonna be an ACTUAL mp3 compression algorithm. "Hmmm, I know that mp3s use some kind of fast fourier transform processing... y'know, even though gen~ processes signals on a per-sample basis, we could probably make an FFT algorithm from scratch directly in gen~, how hard could that be?"</p>
+            <img src="img/troubles_1.png"alt="A screenshot of various website articles regarding FFTs."style="max-height: 600px;">
+            <p class="caption">Links are from a <a href="https://en.wikipedia.org/wiki/Cooley%E2%80%93Tukey_FFT_algorithm#Data_reordering,_bit_reversal,_and_in-place_algorithms">Wikipedia article on an FFT algorithm</a> and <a href="https://docs.cycling74.com/learn/articles/14_analysischapter04/">Cycling '74's pfft~ tutorial</a>. I know what summations are, it just scared me to see them there.</p>
+            <img src="img/troubles_2.png"alt="Screenshots from a forum about FFTs, and a max patch with code."style="max-height: 600px;">
+            <p class="caption">We found <a href="https://cycling74.com/forums/fft-inside-gen">forum posts</a> of our professor attempting this and realized we were doomed from the start... (Also when I mean "our" I mean us Cristian & Autumn. Kudos to professor Graham for attempting this)</p>
+            <p>Everything we gathered pointed to one simple fact: mp3 compression is WAAAAY over scope. Long story short, just figure out how to use pfft~ abstractions, probably could've saved so much time and brain power...</p>
+
+            <h3>But wait, there's more (FFT issues)!</h3>
+            <p>Eventually, we figured out how to mp3-ify. We found a basic spectral gate from a <a href="https://rnbo.cycling74.com/learn/using-the-fft">Cycling '74 RNBO tutorial</a> & it served as an excellent mimicry. At this point, I STILL didn't want to use pfft~, so I opted for something more cursed:
+            <img src="img/troubles_3.png">
+            A little context here: This is an early iteration of our project where the mod matrix was inside a gen~ object. Normally there would be an FX module where 'out 3' and 'in 4' would be, but instead I've purposely exposed it so that signals can process outside of the mod matrix and flow back in. What we did here was the equivalent of surgically moving a beating heart outside of a body whilst still having it pump blood inside the body. Absolutely horrid, darling, but goddamn did it work.
+            </p>
+            <p>Or that's what I thought. As of December 2026.</p>
+
+            <h3>Optimizing the AEM</h3>
+            <img src="img/example_block_4.png"alt="A screenshot of various website articles regarding FFTs."style="max-height: 400px;">
+            <p>Here is a snippet of an old custom latch from the AEM module. There was a clock outside of this subpatch which told the latch to gather data at a static constant speed. BORING! The signal booster was also pretty jank as boosting the signal raised the minimum value. If it was cranked all the way up, it would've been virtually impossible to send a value of zero out. Don't even talk to me about "noise speed". All it did was send constant noise signals to add to the main one. It didn't even affect the clock at all! Nothing could be playing but this latch would still be sending out noise. This custom latch was one of the first things developed and almost stayed until the very end, but as the project went on, it became clear that this latch was nothing like what I wanted. Ultimately, it was scrapped entirely and redone from the ground up pretty late into development. Glad that was done, the new custom latch reacted to the raw signals MUCH better than before.</p>
+
+            <h3>Additional Misc. Changes</h3>
+            <p>We had two additional effect modules planned that never made the cut: A vinyl crackle-like effect and a randomized mute effect. After we implemented the mp3-ify and crash effects, we realized that crackle and random muting would be redundant as the former two effects ended up with some pretty serious overlap with the latter.</p>
+        </section>
+    </main>
+</body>
+
+<footer class="site-footer">
+    <p>Sitemap: <a href="index.html" class="sitemap-link">Home</a> | <a href="design.html" class="sitemap-link">Design</a> | <a href="issues.html" class="sitemap-link">Issues</a></p>
+    <p>&copy; 2026 Greatly Sorry. All rights reserved.</p>
+</footer>
+
+</html>

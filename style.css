@@ -88,6 +88,17 @@ img {
     margin-right: auto;
 }
 
+iframe {
+    display: block;
+    border: 4px ridge #ffffff;
+    margin-bottom: 0.75rem;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+}
+
 .caption {
     font-size: 0.9rem;
     color: #333333;
@@ -122,6 +133,18 @@ a:hover {
     color: #000000;
     font-weight: normal;
     text-decoration: none;
+}
+
+.sitemap-link {
+    color: #ffffff;
+    font-weight: normal;
+    text-decoration: underline;
+}
+
+.sitemap-link:visited {
+    color: #ffffff;
+    font-weight: normal;
+    text-decoration: underline;
 }
 
 ::selection {

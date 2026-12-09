@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reggie D's Design</title>
+    <link rel="stylesheet" href="style.css" type="text/css" media="all">
+</head>
+
+<header class="site-header">
+    <h1>REGULAR DEGRADAR</h1>
+    <p>We're Greatly Sorry, and we made this.<br>*Autumn Pham & Cristian Spangaro*<br>For DATT4074, Digital Media, York
+        University, Fall 2026</p>
+</header>
+
+<body>
+    <main class="container">
+        <section class="content-block">
+            <h2>System Design & Implementation</h2>
+            <p class="caption">aka everything under the hood.</p>
+            <p>You could’ve made this. I’m serious. At its core, Reggie D is just a combination of mixers, effects, and
+                modulators.
+                <img src="img/example_block_1.png"
+                    alt="On the left, a diagram of a simple Max Gen~ patch. On the right, a block diagram with the following: 'Input' to 'Modulator', 'Effect', and 'Mixer'; 'Modulator' to 'Effect'; 'Effect' to 'Mixer'; 'Mixer' to 'Out'."
+                    style="max-height: 400px;">
+            <p class="caption">Keeping in line with the "intentionally bad" themeing, I will be using MS Paint to
+                explain & illustrate everything.</p>
+            Looks simple enough, right? Strip everything down, and all Reggie D is is an effects mixer using its own
+            input as a modulator. Add 5 additional effects all connected by the modulator and what you get is the
+            underlying architecture for the entire project.
+            <img src="img/example_block_2.png"
+                alt="On the left, a diagram of the Max Gen~ patch for Reggie D. On the right, a block diagram formatted similarily to the Gen~ patch."
+                style="max-height: 600px;">
+            <p class="caption">Everything leftover are just parameter initializations. There's also another mixer-grid
+                thing below that's cut off, its the same thing. You need a copy to account for stereo processing (left &
+                right channels). I'll explain the mixer-grid later.</p>
+            Not so scary when we break it down, yeah? If you're wondering why this patch seems a little disconnected, Max/MSP has these 'send' & 'receive' objects which basically act as teleporters for your wires, helps a lot with organization.</p>
+            <p>Splitting everything into distinct modules has numerous advantages. Work can be done simultaneously without interference, useful for group work. As everything is segmented, debugging is also less tedious as modules can be temporarily disconnected to work in isolation.
+            </p>
+            <h3>Audio Extraction: I really thought it'd be easier to let the plugin do everything itself</h3>
+            <p>Speaking of which, each module will now be elaborated on individually. I'll start by explaining the modulatior block. Just kidding, I'll start by <i>showing</i> a diagram of the modulator block.
+            <img src="img/example_block_3.png"
+                alt="On the left, a diagram of the Max Gen~ patch for Reggie D. On the right, a block diagram formatted similarily to the Gen~ patch."
+                style="max-height: 600px;">
+            Nerd banter incoming. This module is called the AEM, or the Audio-Extracted Modulaton module. Its purpose is to read incoming audio and turn it into a modulation signal that can automate any effect parameter. To start, the input audio signal is converted into a mid-side mid signal, which takes the sum of the two left and right channels and zeroes out any weird stereo issues. This guarantees a stable monophonic signal no matter the incoming input; a grand <a href="https://youtu.be/_3JfHrEV78o&t=114" class="secret-link">orchestral game score</a>, a <a href="https://on.soundcloud.com/gVlcYmI5vZsdp6mise" class="secret-link">bass-heavy hyperpop song with the capacity to kill a Victorian child</a>, or some <a href="https://www.instagram.com/reel/DgtM6JmggmY" class="secret-link">phone footage instagram reel</a>.
+            </p>
+            <p>It then splits the audio into three different sections: the low frequencies, the middle frequencies, and the high frequencies. We get more mod options if we do this, and more options means more variations means more interest. At this point the mod signals are still a little too unstable with all the peaks and valleys in the waveforms, so a custom latch function is attached to tame them.
+            <img src="img/example_patch_1.png"alt="A screenshot of the Max patch's custom latch function."style="max-height: 400px;">
+            <p class="caption">The expanded version of the 'gen latchCtrl' block. "mod_amt" should actually be "mod_spd" btw. Whoops.</p>
+            A constant cycle rate is set by the user to determine how often the AEM should read the signal. The signal read is latched shut and sent out until the next cycle, where it reads again. A randomized +/- range can also be set to randomize the read cycle rate.
+            </p>
+            <p>An additional smoothing option is provided if sudden jumps between signals isn't your thing (We're using a one-pole filter to round it off). Finally, clip everything to a min-max of 0-1, boost the middle and high mod signals to balance out the naturally powerful lows, add parameters for the user to control bandsplit frequencies, modulation speeds, and signal boosts, and ta-da! You got yourself an honest AEM module!</p>
+            <h3>The Mod Matrix: "I'll explain the mixer-grid <s>later</s> now"</h3>
+            <p>The first iteration of the patch had us connecting everything serially, one thing to another to another. A lot of time was spent trying to figure out the best combination to attach everything in until our professor Graham Wakefield taught us about this wonderful thing called a modulation matrix. Just like that, Pandora's Box was cranked wide open for us and from that point on, there was no going back.</p>
+            <p>To put it simply, imagine if every effect was connected to everything <a href="https://youtu.be/-MlQa6ciaa4" class="secret-link">all at once</a>. Format everything into a grid and now each intersection acts as a valve which can block or pass on a signal. By default, everything is shut off as keeping everything on will blow everything up in your face (in a terminal velocity feedback loop).</p>
+        </section>
+    </main>
+</body>
+
+<footer class="site-footer">
+    <p>Sitemap: <a href="index.html" class="sitemap-link">Home</a> | <a href="design.html" class="sitemap-link">Design</a> | <a href="issues.html" class="sitemap-link">Issues</a></p>
+    <p>&copy; 2026 Greatly Sorry. All rights reserved.</p>
+</footer>
+
+</html>
