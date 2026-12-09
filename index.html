@@ -73,12 +73,12 @@
             Not so scary when we break it down, yeah? If you're wondering why this patch seems a little disconnected, Max/MSP has these 'send' & 'receive' objects which basically act as teleporters for your wires, helps a lot with organization.</p>
             <p>Splitting everything into distinct modules has numerous advantages. Work can be done simultaneously without interference, useful for group work. As everything is segmented, debugging is also less tedious as modules can be temporarily disconnected to work in isolation.
             </p>
-            <h3>Audio Extraction: The first everything under the under hood</h3>
+            <h3>Audio Extraction: I really thought it'd be easier to let the plugin do everything itself</h3>
             <p>Speaking of which, each module will now be elaborated on individually. I'll start by explaining the modulatior block. Just kidding, I'll start by <i>showing</i> a diagram of the modulator block.
             <img src="img/example_block_3.png"
                 alt="On the left, a diagram of the Max Gen~ patch for Reggie D. On the right, a block diagram formatted similarily to the Gen~ patch."
                 style="max-height: 600px;">
-            Nerd banter incoming. This module is called the AEM, or the Audio-Extracted Modulaton module. Its purpose is to read incoming audio and turn it into a modulation signal that can automate any effect parameter. To start, the input audio signal is converted into a mid-side mid signal, which is just the sum of the two left and right channels. This guarantees a stable signal no matter the incoming input; a wide stereo orchestral score, a poorly-mixed bass-heavy hyperpop song, or some instagram reel audio with the sound only being recorded in the left ear.
+            Nerd banter incoming. This module is called the AEM, or the Audio-Extracted Modulaton module. Its purpose is to read incoming audio and turn it into a modulation signal that can automate any effect parameter. To start, the input audio signal is converted into a mid-side mid signal, which takes the sum of the two left and right channels and zeroes out any weird stereo issues. This guarantees a stable monophonic signal no matter the incoming input; a grand <a href="https://youtu.be/_3JfHrEV78o&t=114" class="secret-link">orchestral game score</a>, a <a href="https://on.soundcloud.com/gVlcYmI5vZsdp6mise" class="secret-link">bass-heavy hyperpop song with the capacity to kill a Victorian child</a>, or some <a href="https://www.instagram.com/reel/DgtM6JmggmY" class="secret-link">phone footage instagram reel</a>.
             </p>
             <p>It then splits the audio into three different sections: the low frequencies, the middle frequencies, and the high frequencies. We get more mod options if we do this, and more options means more variations means more interest. At this point the mod signals are still a little too unstable with all the peaks and valleys in the waveforms, so a custom latch function is attached to tame them.
             <img src="img/example_patch_1.png"alt="A screenshot of the Max patch's custom latch function."style="max-height: 400px;">
@@ -89,12 +89,39 @@
             <h3>The Mod Matrix: "I'll explain the mixer-grid <s>later</s> now"</h3>
             <p>The first iteration of the patch had us connecting everything serially, one thing to another to another. A lot of time was spent trying to figure out the best combination to attach everything in until our professor Graham Wakefield taught us about this wonderful thing called a modulation matrix. Just like that, Pandora's Box was cranked wide open for us and from that point on, there was no going back.</p>
             <p>To put it simply, imagine if every effect was connected to everything <a href="https://youtu.be/-MlQa6ciaa4" class="secret-link">all at once</a>. Format everything into a grid and now each intersection acts as a valve which can block or pass on a signal. By default, everything is shut off as keeping everything on will blow everything up in your face (in a terminal velocity feedback loop).</p>
-        </section class="content-block">
+        </section>
         
-        <section>
-            <h2>Reggie D broke our legs MULTIPLE times</h2>
-            <p class="caption">aka a documentation of challenges, issues, dead-ends, and head-denters.</p>
-            <p>can i get some ibuprofen? i frew up</p>
+        <section class="content-block">
+            <h2>Max/MSP/Gen broke our legs MULTIPLE times</h2>
+            <p class="caption">aka a documentation of all of our challenges, issues, dead-ends, and head-denters.</p>
+            <p>Maxxing is hard. We lost sleep working on this project. This section serves as a grand list of fixes, failures, and reiterations for you all to learn from. May all your future endeavors run fast like the wind.</p>
+
+            <h3>The biggest takeaway you should take from all this</h3>
+            <p>Get RNBO working. <a href="https://youtu.be/Zd0j0xnhWFw" class="secret-link">Do it.</a> Do it right now. Assuming DATT4074 is running and assuming you're making a VST, get it working and whatever you're doing in that gen~ object, move it into RNBO as fast as possible. Also assuming you removed everything in "C:\Users\(your pc name here)\AppData\Roaming\Cycling '74\Max 9\Authorization" on Windows (sorry Mac users) and replaced it with a license key emailed to you by the department in addition to the department not hitting its maximum amount of devices able to use said license key, start working in RNBO as soon as possible. Do it now.</p>
+            <p>This message has been sent to you with the blood, sweat, and tears of us and our friends getting our RNBO licenses working so late into the game. Oh my goodness it took so long but thank goodness Cristian managed to fix it. #projectsaviour</p>
+            <p class="caption">There was <a href="https://machinepirate.github.io/DEAN/">another project our friends did</a> that used RNBO so technically he saved TWO projects.</p>
+
+            <h3>Autumn did a fast Fourier transform on her brain and turned it into mush</h3>
+            <p>We spent the first week planning and gathering resources. Fun fact: that spectral gate effect that mimics MP3 compression was originally gonna be an ACTUAL mp3 compression algorithm. "Hmmm, I know that mp3s use some kind of fast fourier transform processing... y'know, even though gen~ processes signals on a per-sample basis, we could probably make an FFT algorithm from scratch directly in gen~, how hard could that be?"</p>
+            <img src="img/troubles_1.png"alt="A screenshot of various website articles regarding FFTs."style="max-height: 600px;">
+            <p class="caption">Links are from a <a href="https://en.wikipedia.org/wiki/Cooley%E2%80%93Tukey_FFT_algorithm#Data_reordering,_bit_reversal,_and_in-place_algorithms">Wikipedia article on an FFT algorithm</a> and <a href="https://docs.cycling74.com/learn/articles/14_analysischapter04/">Cycling '74's pfft~ tutorial</a>. I know what summations are, it just scared me to see them there.</p>
+            <img src="img/troubles_2.png"alt="Screenshots from a forum about FFTs, and a max patch with code."style="max-height: 600px;">
+            <p class="caption">We found <a href="https://cycling74.com/forums/fft-inside-gen">forum posts</a> of our professor attempting this and realized we were doomed from the start... (Also when I mean "our" I mean us Cristian & Autumn. Kudos to professor Graham for attempting this)</p>
+            <p>Everything we gathered pointed to one simple fact: mp3 compression is WAAAAY over scope. Long story short, just figure out how to use pfft~ abstractions, probably could've saved so much time and brain power...</p>
+
+            <h3>But wait, there's more (FFT issues)!</h3>
+            <p>Eventually, we figured out how to mp3-ify. We found a basic spectral gate from a <a href="https://rnbo.cycling74.com/learn/using-the-fft">Cycling '74 RNBO tutorial</a> & it served as an excellent mimicry. At this point, I STILL didn't want to use pfft~, so I opted for something more cursed:
+            <img src="img/troubles_3.png">
+            A little context here: This is an early iteration of our project where the mod matrix was inside a gen~ object. Normally there would be an FX module where 'out 3' and 'in 4' would be, but instead I've purposely exposed it so that signals can process outside of the mod matrix and flow back in. What we did here was the equivalent of surgically moving a beating heart outside of a body whilst still having it pump blood inside the body. Absolutely horrid, darling, but goddamn did it work.
+            </p>
+            <p>Or that's what I thought. As of December 2026.</p>
+
+            <h3>Optimizing the AEM</h3>
+            <img src="img/example_block_4.png"alt="A screenshot of various website articles regarding FFTs."style="max-height: 400px;">
+            <p>Here is a snippet of an old custom latch from the AEM module. There was a clock outside of this subpatch which told the latch to gather data at a static constant speed. BORING! The signal booster was also pretty jank as boosting the signal raised the minimum value. If it was cranked all the way up, it would've been virtually impossible to send a value of zero out. Don't even talk to me about "noise speed". All it did was send constant noise signals to add to the main one. It didn't even affect the clock at all! Nothing could be playing but this latch would still be sending out noise. This custom latch was one of the first things developed and almost stayed until the very end, but as the project went on, it became clear that this latch was nothing like what I wanted. Ultimately, it was scrapped entirely and redone from the ground up pretty late into development. Glad that was done, the new custom latch reacted to the raw signals MUCH better than before.</p>
+
+            <h3>Additional Misc. Changes</h3>
+            <p>We had two additional effect modules planned that never made the cut: A vinyl crackle-like effect and a randomized mute effect. After we implemented the mp3-ify and crash effects, we realized that crackle and random muting would be redundant as the former two effects ended up with some pretty serious overlap with the latter.</p>
         </section>
     </main>
 
