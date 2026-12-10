@@ -9,9 +9,11 @@
 </head>
 
 <header class="site-header">
-    <h1>REGULAR DEGRADAR</h1>
-    <p>We're Greatly Sorry, and we made this.<br>*Autumn Pham & Cristian Spangaro*<br>For DATT4074, Digital Media, York
-        University, Fall 2026</p>
+    <h1>REGULAR DEGRADER</h1>
+    <p>We're Greatly Sorry, and we made this.<br><a href="index.html" class="sitemap-link">Home</a> | <a
+            href="design.html" class="sitemap-link">Design</a> | <a href="issues.html" class="sitemap-link">Issues</a>
+    </p>
+    <p>Autumn Pham & Cristian Spangaro; DATT4074, Digital Media, York University, Fall 2026</p>
 </header>
 
 <body>
@@ -79,16 +81,47 @@
                 high mod signals to balance out the naturally powerful lows, add parameters for the user to control
                 bandsplit frequencies, modulation speeds, and signal boosts, and ta-da! You got yourself an honest AEM
                 module!</p>
-            <h3>The Mod Matrix: "I'll explain the mixer-grid <s>later</s> now"</h3>
+        </section>
+
+        <section class="content-block">
+            <h2>The Routing Matrix: "I'll explain the mixer-grid <s>later</s> now"</h2>
             <p>The first iteration of the patch had us connecting everything serially, one thing to another to another.
                 A lot of time was spent trying to figure out the best combination to attach everything in until our
-                professor Graham Wakefield taught us about this wonderful thing called a modulation matrix. Just like
-                that, Pandora's Box was cranked wide open for us and from that point on, there was no going back.</p>
+                professor Graham Wakefield taught us about this wonderful thing called a modulation matrix, though in this website, we'll be calling it a routing matrix. Don't fret if you see the two names used interchangibly throughout this project, they refer to the same thing.</p>
+                <p> Just like that, Pandora's Box was cranked wide open for us and from that point on, there was no going back.</p>
+            <img src="img/example_MM_1.png">
+            <p class="caption">The patch has been rotated and flipped accordingly to match the UI.</p>
             <p>To put it simply, imagine if every effect was connected to everything <a
                     href="https://youtu.be/-MlQa6ciaa4" class="secret-link">all at once</a>. Format everything into a
-                grid and now each intersection acts as a valve which can block or pass on a signal. By default,
+                grid and now each intersection acts as a valve which can block or pass a signal. By default,
                 everything is shut off as keeping everything on will blow everything up in your face (in a terminal
-                velocity feedback loop).</p>
+                velocity feedback loop) aside from In >>> Out. Note how the knob position lines up with the corner in the block diagram.</p>
+            <p>The best way to show the matrix in action is with examples. Say you want to hear Waterlog solo. The pathing you would do is In >>> Waterlog, Waterlog >>> Out. Again, note the knob positions with the block diagram.</p>
+            <img src="img/example_mm_2.png">
+            <p>Say you want to chain everything serially but skip the bitcrusher. This is what the routing would look like.</p>
+            <img src="img/example_mm_3.png">
+            <p>Or maybe you want to put the waterlogger at the end of the chain.</p>
+            <img src="img/example_mm_4.png">
+            <p>Hopefully you can see the true potential of a matrix here. Laying everything out like this gives you complete control over the routing of signals. You aren't bound to a hard-coded set of chains. Instead, YOU can make the chains you want.</p>
+            <img src="img/example_mm_5.png">
+            <p class="caption">The best part? You can do parallel and feedback processing. POWERFUL stuff.</p>
+        </section>
+
+        <section class="content-block">
+            <h2>Interface Design &gt;~&lt; -w- ._.</h2>
+            <p>A routing matrix necessitates a grid with a square layout where length = no. of effects + 1. We opted for knobs rather than on/off switches as you can get more creative with exactly how much signal you want to pass through.</p>
+            <p>As for everything else, a big part of this plugin is that it reacts to incoming audio, so it made sense for the interface to house controls on how it <i>reads</i> the input. A low & high split for the bandsplitter, latch clock speeds, and bandsplitter boosts, plus additional an modulaiton smoothing option for flavor.</p>
+            <p>And of course, some kind of master input and output gain is standard for VST effect plugins of today. Most of the controls given to you are controls used during the development process. No point in <a class="secret-link" href="https://youtu.be/es9-P1SOeHU">faceshopping</a> or changing what's already functional.</p>
+            <img src="img/example_UI_2.png" style="max-width: 400px;">
+            <p class="caption">Everything to control what goes in...</p>
+            <img src="img/example_UI_1.png" style="max-width: 400px;">
+            <p class="caption">...and everything to control what goes out.</p>
+        </section>
+
+        <section class="content-block">
+            <h2>Addendum: anything next?</h2>
+            <p class="caption">Maybe some visualizations of everything under the hood... Maybe some more UI refinement... Maybe a variable buffer size for the stutter, or an option to control all the effects yourself...</p>
+            <p>Hmmmm...</p>
         </section>
     </main>
 </body>

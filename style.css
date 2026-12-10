@@ -130,9 +130,9 @@ a:hover {
 }
 
 .secret-link {
-    color: #000000;
-    font-weight: normal;
-    text-decoration: none;
+    color: inherit;
+    font-weight: inherit;
+    text-decoration: inherit;
 }
 
 .sitemap-link {

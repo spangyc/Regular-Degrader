@@ -9,9 +9,11 @@
 </head>
 
 <header class="site-header">
-    <h1>REGULAR DEGRADAR</h1>
-    <p>We're Greatly Sorry, and we made this.<br>*Autumn Pham & Cristian Spangaro*<br>For DATT4074, Digital Media, York
-        University, Fall 2026</p>
+    <h1>REGULAR DEGRADER</h1>
+    <p>We're Greatly Sorry, and we made this.<br><a href="index.html" class="sitemap-link">Home</a> | <a
+            href="design.html" class="sitemap-link">Design</a> | <a href="issues.html" class="sitemap-link">Issues</a>
+    </p>
+    <p>Autumn Pham & Cristian Spangaro; DATT4074, Digital Media, York University, Fall 2026</p>
 </header>
 
 <body>
@@ -57,7 +59,7 @@
                 style="max-height: 600px;">
             <p class="caption">We found <a href="https://cycling74.com/forums/fft-inside-gen">forum posts</a> of our
                 professor attempting this and realized we were doomed from the start... (Also when I mean "our" I mean
-                us Cristian & Autumn. Kudos to professor Graham for attempting this)</p>
+                us Cristian & Autumn. Kudos to Graham for attempting this)</p>
             <p>Everything we gathered pointed to one simple fact: mp3 compression is WAAAAY over scope. Long story
                 short, just figure out how to use pfft~ abstractions, probably could've saved so much time and brain
                 power...</p>
@@ -68,7 +70,7 @@
                 an excellent mimicry. At this point, I STILL didn't want to use pfft~ and I was getting nowhere with fft
                 implementation in gen~, so I opted for something more cursed:
                 <img src="img/troubles_3.png">
-                A little context here: This is an early iteration of our project where the mod matrix was inside a gen~
+                A little context here: This is an early iteration of our project where the routing mod matrix was inside a gen~
                 object. Normally there would be an FX module where 'out 3' and 'in 4' would be, but instead I've
                 purposely exposed it so that signals can process outside of the mod matrix and flow back in. What we did
                 here was the equivalent of surgically moving a beating heart outside of a body whilst still having it
@@ -79,12 +81,34 @@
                 be this watery-like effect. As of December 2026, Max 9.2.2 & RNBO 1.4.6, <b>you can't feedback any kind
                     of signal that went through FFT processing into a gen~ object.</b> Oh my god this ruined me.</p>
             <img src="img/troubles_4.png" style="max-height: 350px;">
-            <p class="caption">There's no processing inside gen~! It just passes the signal out! That's all it does! And this STILL breaks because it's fft data feedbacking into a gen~ object, even though it's reverted back to normal... T^T</p>
+            <p class="caption">Here's a simplified version of the code I was working as I was figuring out what was wrong. There's no processing inside gen~! It just passes the signal out! That's all it does! And this STILL breaks because it's fft data feedbacking into a gen~ object, even though it's reverted back to normal... T^T</p>
             <p>Two options laid before me. Give up FFT processing, or move everything you did inside gen~ outside into RNBO so that the signal feedbacks itself into the same environment-- I kept it. I redid everything in RNBO, it took an hour but I did it. And y'know what, Reggie D is all the better for it.</p>
         </section>
 
         <section class="content-block">
+            <h2>Cristian's Roman Empire is a place called UI Design</h2>
+            <img src="img/troubles_6.png">
+            <p class="caption">Cristian: do u think you can include the graveyard of old builds; Autumn: ALREADY ON IT</p>
+            <p>I was tasked with making the actual UI for the VST. The original plan was to use "VST GUI Pro", a Figma plugin made for designing VST GUIs. That s*** was vibecoded slop. None of them worked & they were confusing to use. When I actually found how to make the UI using <a href="https://juce.com/">JUCE</a>/Visual Studio (NOT TO BE CONFUSED WITH VISUAL STUDIO CODE) and implemented it I went down many wrong roads with broken parameters and misaligned sizings.</p>
+            <p>When I had my first test export for the VST UI in reaper it would keep crashing, I rebuilt the whole UI twice and still was facing the same thing... It was a simple fix the whole time (I had to move the entire folder not just the new VST file).</p>
+            <p>Building the UI was a battle, I had to rebuild the UI over 20 times to deal with issues. Here are the ones that come to mind right now:
+                <ul>
+                    <li>Title disappearing</li>
+                    <li>White bar on the top left of the UI for no reason</li>
+                    <li>Presets not reading</li>
+                    <li>Titles for the matrix rotating the wrong way</li>
+                </ul>
+                When working on remodeling the scroll bar I encountered a bug where everything disappeared and the window got really small 😭
+            </p>
+            <p>And the wars fought over the knob designs...
+            </p>
+                <img src="img/troubles_5.png" style="max-height: 500px;">
+            <p class="caption">bro my god i spent like 2 hours trying to fix THIS ONE LINE</p>
+        </section>
+
+        <section class="content-block">
             <h2>Optimizing the AEM</h2>
+            <p class="caption"><a class="secret-link" href="https://youtu.be/my4rg3ZNl5c">Shoot to kill, kill your darlings</a></p>
             <img src="img/example_block_4.png" alt="A screenshot of various website articles regarding FFTs."
                 style="max-height: 400px;">
             <p>Here is a snippet of an old custom latch from the AEM module. There was a clock outside of this subpatch
@@ -96,15 +120,17 @@
                 latch was one of the first things developed and almost stayed until the very end, but as the project
                 went on, it became clear that this latch was nothing like what I wanted. Ultimately, it was scrapped
                 entirely and redone from the ground up pretty late into development. Glad that was done, the new custom
-                latch reacted to the raw signals MUCH better than before.</p>
+                latch reacts to the raw signals MUCH better than before.</p>
         </section>
 
         <section class="content-block">
             <h2>...and everything else.</h2>
             <p>We had two additional effect modules planned that never made the cut: A vinyl crackle-like effect and a
                 randomized mute effect. After we implemented the mp3-ify and crash effects, we realized that crackle and
-                random muting would be redundant as the former two effects ended up with some pretty serious overlap
-                with the latter.</p>
+                random muting would be redundant as the former two effects when tweaked right, would sound way too similar to the latter two.</p>
+            <p>Cristian: I had tried to make a reverb from scratch but it was too time consuming and Graham graciously sent me one to use and tweak.</p>
+            <p>Cristian: I had problems with RNBO and converting our gen~ patch to a RNBO patch, I spent a few hours working in it to minimal results. I had Autumn help and take a crack at it (thanks queen)</p>
+            <p>Autumn: AND IT DIDN'T EVEN MATTER. Initially it was just a simple copy paste but thanks to THAT ONE DAMN FFT BUG I ended up having to port everything outside to RNBO anyways T^T</p>
         </section>
     </main>
 </body>
