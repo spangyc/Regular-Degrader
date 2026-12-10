@@ -2,7 +2,7 @@
   "Name": "RegularDegrader",
   "Version": "2.0.0",
   "Factory Info": {
-    "Vendor": "Greatly_Sorry",
+    "Vendor": "Greatly Sorry",
     "URL": "",
     "E-Mail": "",
     "Flags": {
@@ -16,7 +16,7 @@
       "CID": "ABCDEF019182FAEB45786D70526E6230",
       "Category": "Audio Module Class",
       "Name": "RegularDegrader",
-      "Vendor": "Greatly_Sorry",
+      "Vendor": "Greatly Sorry",
       "Version": "2.0.0",
       "SDKVersion": "VST 3.8.0",
       "Sub Categories": [
@@ -31,7 +31,7 @@
       "CID": "ABCDEF011234ABCD45786D70526E6230",
       "Category": "Component Controller Class",
       "Name": "RegularDegrader",
-      "Vendor": "Greatly_Sorry",
+      "Vendor": "Greatly Sorry",
       "Version": "2.0.0",
       "SDKVersion": "VST 3.8.0",
       "Sub Categories": [
