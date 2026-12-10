@@ -1,0 +1,10 @@
+Take the RegularDegrader.vst3 folder
+
+and then move it into
+
+
+C:\Program Files\Common Files\VST3
+
+then it should work in whatever you choose to use it in!
+
+Reaper, FLstudio AND MORE!
