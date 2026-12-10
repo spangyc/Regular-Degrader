@@ -1,0 +1,4 @@
+Drag the entire "Regular Degredar.vst3" folder into your respective VST3 folder location.
+
+Mac: MacintoshHD/Library/Audio/Plug-Ins/VST3
+Win: C:\Program Files\Common Files\VST3
