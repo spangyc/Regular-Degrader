@@ -83,6 +83,8 @@
             <img src="img/troubles_4.png" style="max-height: 350px;">
             <p class="caption">Here's a simplified version of the code I was working as I was figuring out what was wrong. There's no processing inside gen~! It just passes the signal out! That's all it does! And this STILL breaks because it's fft data feedbacking into a gen~ object, even though it's reverted back to normal... T^T</p>
             <p>Two options laid before me. Give up FFT processing, or move everything you did inside gen~ outside into RNBO so that the signal feedbacks itself into the same environment-- I kept it. I redid everything in RNBO, it took an hour but I did it. And y'know what, Reggie D is all the better for it.</p>
+            <p>The FFT feedback bug is still there by the way. If you send mp3-ify into Waterlog, Bitcrush, or Smear, it's gonna sound all mangled. Nothing I can do there (aside from maybe taking
+            everything outside of gen~ into RNBO, but that can be like a future update or something...)</p>
         </section>
 
         <section class="content-block">
